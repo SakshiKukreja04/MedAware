@@ -1,9 +1,11 @@
 import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Heart } from "lucide-react";
+import { useAuth } from "@/hooks/use-auth";
 
 const Navbar = () => {
   const navigate = useNavigate();
+  const { user, signOutUser } = useAuth();
 
   return (
     <nav className="border-b bg-card shadow-sm sticky top-0 z-50">
@@ -14,12 +16,28 @@ const Navbar = () => {
         </Link>
         
         <div className="flex items-center gap-3">
-          <Button variant="ghost" onClick={() => navigate("/login")}>
-            Login
-          </Button>
-          <Button onClick={() => navigate("/signup")}>
-            Get Started
-          </Button>
+          {user ? (
+            <>
+              <span className="text-sm text-muted-foreground hidden sm:inline">
+                {user.displayName || user.email}
+              </span>
+              <Button variant="outline" onClick={() => navigate("/dashboard")}>
+                Dashboard
+              </Button>
+              <Button variant="ghost" onClick={signOutUser}>
+                Sign out
+              </Button>
+            </>
+          ) : (
+            <>
+              <Button variant="ghost" onClick={() => navigate("/login")}>
+                Login
+              </Button>
+              <Button onClick={() => navigate("/signup")}>
+                Get Started
+              </Button>
+            </>
+          )}
         </div>
       </div>
     </nav>

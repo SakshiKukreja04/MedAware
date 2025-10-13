@@ -6,6 +6,8 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Heart } from "lucide-react";
 import { toast } from "sonner";
+import { auth, googleProvider } from "@/firebase";
+import { createUserWithEmailAndPassword, updateProfile, signInWithPopup } from "firebase/auth";
 
 const SignupPage = () => {
   const navigate = useNavigate();
@@ -33,13 +35,31 @@ const SignupPage = () => {
     }
 
     setIsLoading(true);
-
-    // Mock signup - replace with actual authentication
-    setTimeout(() => {
+    try {
+      const cred = await createUserWithEmailAndPassword(auth, formData.email, formData.password);
+      if (cred.user && formData.name) {
+        await updateProfile(cred.user, { displayName: formData.name });
+      }
       toast.success("Account created successfully!");
       navigate("/onboarding");
+    } catch (err: any) {
+      toast.error(err?.message || "Failed to create account");
+    } finally {
       setIsLoading(false);
-    }, 1000);
+    }
+  };
+
+  const handleGoogle = async () => {
+    setIsLoading(true);
+    try {
+      await signInWithPopup(auth, googleProvider);
+      toast.success("Signed in with Google");
+      navigate("/onboarding");
+    } catch (err: any) {
+      toast.error(err?.message || "Google sign-in failed");
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -117,7 +137,7 @@ const SignupPage = () => {
               </div>
             </div>
 
-            <Button type="button" variant="outline" className="w-full">
+            <Button type="button" variant="outline" className="w-full" onClick={handleGoogle}>
               Continue with Google
             </Button>
 
@@ -135,3 +155,4 @@ const SignupPage = () => {
 };
 
 export default SignupPage;
+
