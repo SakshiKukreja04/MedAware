@@ -14,6 +14,7 @@ import AssistantPage from "./pages/AssistantPage";
 import InsightsPage from "./pages/InsightsPage";
 import ConsultationPage from "./pages/ConsultationPage";
 import NotFound from "./pages/NotFound";
+import ProtectedRoute from "@/components/ProtectedRoute";
 
 const queryClient = new QueryClient();
 
@@ -28,12 +29,12 @@ const App = () => (
           <Route path="/login" element={<LoginPage />} />
           <Route path="/signup" element={<SignupPage />} />
           <Route path="/onboarding" element={<OnboardingPage />} />
-          <Route path="/dashboard" element={<DashboardPage />} />
-          <Route path="/log-medication" element={<LogMedicationPage />} />
-          <Route path="/log-symptom" element={<LogSymptomPage />} />
-          <Route path="/assistant" element={<AssistantPage />} />
-          <Route path="/insights" element={<InsightsPage />} />
-          <Route path="/consultation" element={<ConsultationPage />} />
+          <Route path="/dashboard" element={<ProtectedRoute><DashboardPage /></ProtectedRoute>} />
+          <Route path="/log-medication" element={<ProtectedRoute><LogMedicationPage /></ProtectedRoute>} />
+          <Route path="/log-symptom" element={<ProtectedRoute><LogSymptomPage /></ProtectedRoute>} />
+          <Route path="/assistant" element={<ProtectedRoute><AssistantPage /></ProtectedRoute>} />
+          <Route path="/insights" element={<ProtectedRoute><InsightsPage /></ProtectedRoute>} />
+          <Route path="/consultation" element={<ProtectedRoute><ConsultationPage /></ProtectedRoute>} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

@@ -3,9 +3,16 @@ import Sidebar from "@/components/Sidebar";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Pill, Activity, Brain, Plus, TrendingUp, AlertCircle } from "lucide-react";
+import { useAuth } from "@/hooks/use-auth";
 
 const DashboardPage = () => {
   const navigate = useNavigate();
+  const { signOutUser } = useAuth();
+
+  const handleSignOut = async () => {
+    await signOutUser();
+    navigate("/login");
+  };
 
   const medications = [
     { name: "Aspirin", dosage: "100mg", frequency: "Once daily", nextDose: "8:00 AM" },
@@ -35,11 +42,14 @@ const DashboardPage = () => {
       <main className="flex-1 p-8">
         <div className="max-w-7xl mx-auto space-y-8">
           {/* Header */}
-          <div>
-            <h1 className="text-3xl font-bold text-foreground">Welcome Back!</h1>
-            <p className="text-muted-foreground mt-1">
-              Here's your health overview for today
-            </p>
+          <div className="flex items-start justify-between">
+            <div>
+              <h1 className="text-3xl font-bold text-foreground">Welcome Back!</h1>
+              <p className="text-muted-foreground mt-1">
+                Here's your health overview for today
+              </p>
+            </div>
+            <Button variant="ghost" onClick={handleSignOut}>Sign out</Button>
           </div>
 
           {/* Quick Actions */}
